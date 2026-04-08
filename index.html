@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超级码力 - AI少儿编程平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Comic+Neue:wght@300;400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ========== 主页（角色选择） ========== -->
+<div id="page-home" class="page active">
+  <canvas id="star-canvas"></canvas>
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+  </div>
+  <div class="home-container">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="url(#logoGrad)" />
+          <path d="M20 22 L14 30 L20 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 22 L46 30 L40 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 40 L34 20" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="4" fill="white"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1 class="site-title">超级码力</h1>
+        <p class="site-subtitle">AI · 少儿编程 · 未来科技</p>
+      </div>
+    </div>
+    <div class="role-select-title">请选择你的身份</div>
+    <div class="role-cards">
+      <div class="role-card volunteer-card" onclick="showPage('page-volunteer-login')">
+        <div class="card-glow volunteer-glow"></div>
+        <div class="card-icon-wrap volunteer-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="56" height="56">
+            <circle cx="24" cy="14" r="8" fill="#A78BFA" />
+            <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 26l4 4-4 4" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="38" cy="30" r="6" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B" stroke-width="2"/>
+            <path d="M36 30h4M38 28v4" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-badge volunteer-badge">VOLUNTEER</div>
+        <h2 class="card-title">志愿者登录</h2>
+        <p class="card-desc">管理课程 · 记录志愿时长<br/>分享知识 · 共建社区</p>
+        <div class="card-features">
+          <span class="feature-tag">志愿统计</span>
+          <span class="feature-tag">我的课程</span>
+          <span class="feature-tag">贡献榜</span>
+          <span class="feature-tag">技能强化</span>
+        </div>
+        <div class="card-btn volunteer-btn">
+          立即登录
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+        </div>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-line"></div>
+        <span class="vs-text">VS</span>
+        <div class="vs-line"></div>
+      </div>
+      <div class="role-card student-card" onclick="showPage('page-student-login')">
+        <div class="card-glow student-glow"></div>
+        <div class="card-icon-wrap student-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="56" height="56">
+            <path d="M24 6L44 16L24 26L4 16L24 6Z" fill="#34D399" stroke="#34D399" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8 19v12c0 3.314 7.163 6 16 6s16-2.686 16-6V19" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M44 16v10" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="44" cy="28" r="3" fill="#F59E0B"/>
+            <path d="M20 22l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card-badge student-badge">STUDENT</div>
+        <h2 class="card-title">学生登录</h2>
+        <p class="card-desc">AI编程 · 3D打印 · 智能车<br/>闯关升级 · 争夺天梯榜</p>
+        <div class="card-features">
+          <span class="feature-tag green-tag">AI编程</span>
+          <span class="feature-tag green-tag">3D打印</span>
+          <span class="feature-tag green-tag">天梯榜</span>
+          <span class="feature-tag green-tag">我的精灵</span>
+        </div>
+        <div class="card-btn student-btn">
+          开始冒险
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note">© 2026 超级码力 · AI少儿编程平台 · 让每个孩子都能创造未来</p>
+  </div>
+</div>
+
+<!-- ========== 志愿者登录页 ========== -->
+<div id="page-volunteer-login" class="page">
+  <canvas id="vol-canvas"></canvas>
+  <div class="auth-container volunteer-theme">
+    <button class="back-btn" onclick="showPage('page-home')">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+      </svg>
+      返回
+    </button>
+    <div class="auth-left vol-left">
+      <div class="auth-brand">
+        <div class="brand-logo-small">
+          <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+            <circle cx="20" cy="20" r="18" fill="url(#vlogoGrad)" />
+            <path d="M13 15 L9 20 L13 25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 15 L31 20 L27 25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 27 L23 13" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="vlogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">超级码力</span>
+      </div>
+      <h2 class="auth-title">志愿者中心</h2>
+      <p class="auth-welcome">欢迎回来，传播知识的你</p>
+      <div class="modules-preview">
+        <div class="module-item" onclick="openVolModule('duration')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" stroke="#A78BFA" stroke-width="1.5"/>
+              <path d="M12 6v6l4 2" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">志愿时长统计</div>
+            <div class="module-desc">记录每次授课时长 · 点击查看详情</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+        <div class="module-item" onclick="openVolModule('courses')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="#A78BFA" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="#A78BFA" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="#A78BFA" stroke-width="1.5"/>
+              <path d="M17.5 14v7M14 17.5h7" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">我的课程</div>
+            <div class="module-desc">管理所有教学内容 · 点击上传课程</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+        <div class="module-item" onclick="openVolModule('help')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <path d="M8 12l3 3 5-6" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="#A78BFA" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">我的帮助</div>
+            <div class="module-desc">解答学生疑难问题 · 点击查看回帖</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+        <div class="module-item" onclick="openVolModule('leaderboard')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">贡献榜</div>
+            <div class="module-desc">展示你的贡献成就 · 点击查看排名</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+        <div class="module-item" onclick="openVolModule('forum')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="#A78BFA" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">志愿者论坛</div>
+            <div class="module-desc">交流教学经验心得 · 点击进入论坛</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+        <div class="module-item" onclick="openVolModule('skills')">
+          <div class="module-icon vol-mod-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="module-info">
+            <div class="module-name">技能强化中心</div>
+            <div class="module-desc">提升教学能力与技能</div>
+          </div>
+          <div class="module-arrow">›</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right vol-right">
+      <div class="login-form-card">
+        <div class="form-header">
+          <div class="form-avatar vol-avatar">
+            <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+              <circle cx="24" cy="16" r="10" fill="#7C3AED"/>
+              <path d="M6 42c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="form-title">志愿者登录</h3>
+          <p class="form-sub">用您的账号登录志愿者平台</p>
+        </div>
+        <form class="login-form" onsubmit="handleLogin(event, 'volunteer')">
+          <div class="form-group">
+            <label class="form-label">志愿者账号</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+              <input type="text" class="form-input" placeholder="请输入志愿者账号或手机号" autocomplete="username" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+              </svg>
+              <input type="password" id="vol-pwd" class="form-input" placeholder="请输入密码" autocomplete="current-password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('vol-pwd', this)">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" class="eye-icon">
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                  <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" class="check-input" />
+              <span class="check-box"></span>
+              记住账号
+            </label>
+            <a href="#" class="forget-link">忘记密码?</a>
+          </div>
+          <button type="submit" class="submit-btn vol-submit">
+            <span class="btn-text">登录志愿者平台</span>
+            <div class="btn-ripple"></div>
+          </button>
+          <div class="form-divider"><span>或者</span></div>
+          <button type="button" class="oauth-btn wechat-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.295.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.601-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 17.04 24 15.4c0-2.96-2.986-5.54-7.062-5.542zm-3.301 2.071c.54 0 .976.44.976.982a.978.978 0 01-.976.983.978.978 0 01-.975-.983c0-.542.436-.982.975-.982zm6.395 0c.54 0 .977.44.977.982a.978.978 0 01-.977.983.978.978 0 01-.975-.983c0-.542.436-.982.975-.982z"/>
+            </svg>
+            微信扫码登录
+          </button>
+          <p class="register-tip">还没有账号？<a href="#" class="register-link" onclick="showRegisterHint()">申请志愿者资格</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 学生登录页 ========== -->
+<div id="page-student-login" class="page">
+  <div class="student-bg">
+    <canvas id="stu-canvas"></canvas>
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="bg-orb orb3"></div>
+  </div>
+  <div class="student-floats">
+    <div class="float-item fi1">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <circle cx="20" cy="20" r="18" fill="#10B981" fill-opacity="0.2"/>
+        <path d="M13 20l5 5 9-10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="float-item fi2">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <rect x="5" y="5" width="30" height="30" rx="6" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B" stroke-width="2"/>
+        <path d="M15 20h10M20 15v10" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="float-item fi3">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <polygon points="20,4 36,32 4,32" fill="#A78BFA" fill-opacity="0.2" stroke="#A78BFA" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="float-item fi4">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <path d="M20 4l4.9 9.9 10.9 1.6-7.9 7.7 1.9 10.8L20 29.4l-9.8 5.6 1.9-10.8L4.2 16.5l10.9-1.6z" fill="#F472B6" fill-opacity="0.2" stroke="#F472B6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="float-item fi5">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <circle cx="20" cy="20" r="15" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-width="2"/>
+        <text x="11" y="25" font-size="14" fill="#38BDF8">&lt;/&gt;</text>
+      </svg>
+    </div>
+    <div class="float-item fi6">
+      <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+        <rect x="5" y="8" width="30" height="24" rx="4" fill="#FB923C" fill-opacity="0.15" stroke="#FB923C" stroke-width="2"/>
+        <circle cx="13" cy="20" r="3" fill="#FB923C"/>
+        <circle cx="20" cy="20" r="3" fill="#FB923C"/>
+        <circle cx="27" cy="20" r="3" fill="#FB923C"/>
+      </svg>
+    </div>
+  </div>
+  <div class="auth-container student-theme">
+    <button class="back-btn back-btn-green" onclick="showPage('page-home')">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+      </svg>
+      返回
+    </button>
+    <div class="auth-right stu-left-form">
+      <div class="login-form-card stu-form-card">
+        <div class="form-header">
+          <div class="stu-mascot">
+            <svg viewBox="0 0 80 80" fill="none" width="80" height="80">
+              <circle cx="40" cy="30" r="22" fill="url(#stuGrad)" />
+              <circle cx="33" cy="26" r="4" fill="white"/>
+              <circle cx="47" cy="26" r="4" fill="white"/>
+              <circle cx="34" cy="27" r="2" fill="#1E293B"/>
+              <circle cx="48" cy="27" r="2" fill="#1E293B"/>
+              <circle cx="35" cy="26" r="1" fill="white"/>
+              <circle cx="49" cy="26" r="1" fill="white"/>
+              <path d="M33 34 Q40 40 47 34" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M30 10 Q26 4 22 6" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="22" cy="6" r="3" fill="#F59E0B"/>
+              <path d="M50 10 Q54 4 58 6" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="58" cy="6" r="3" fill="#F59E0B"/>
+              <ellipse cx="40" cy="62" rx="14" ry="10" fill="url(#stuGrad2)"/>
+              <circle cx="22" cy="55" r="5" fill="url(#stuGrad)"/>
+              <circle cx="58" cy="55" r="5" fill="url(#stuGrad)"/>
+              <defs>
+                <linearGradient id="stuGrad" x1="18" y1="8" x2="62" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34D399"/><stop offset="1" stop-color="#059669"/>
+                </linearGradient>
+                <linearGradient id="stuGrad2" x1="26" y1="52" x2="54" y2="72" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="form-title stu-form-title">欢迎回来，小码力！</h3>
+          <p class="form-sub stu-form-sub">登录开始今天的编程冒险</p>
+        </div>
+        <form class="login-form" onsubmit="handleLogin(event, 'student')">
+          <div class="form-group">
+            <label class="form-label stu-label">学号 / 用户名</label>
+            <div class="input-wrap stu-input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+              </svg>
+              <input type="text" class="form-input stu-input" placeholder="请输入你的学号或用户名" autocomplete="username" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label stu-label">密码</label>
+            <div class="input-wrap stu-input-wrap">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+              </svg>
+              <input type="password" id="stu-pwd" class="form-input stu-input" placeholder="请输入密码" autocomplete="current-password" />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('stu-pwd', this)">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" class="eye-icon">
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                  <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me stu-remember">
+              <input type="checkbox" class="check-input" />
+              <span class="check-box stu-check"></span>
+              记住账号
+            </label>
+            <a href="#" class="forget-link stu-forget">忘记密码?</a>
+          </div>
+          <div class="form-group captcha-group">
+            <label class="form-label stu-label">验证码</label>
+            <div class="captcha-row">
+              <div class="input-wrap stu-input-wrap captcha-input">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                  <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <input type="text" class="form-input stu-input" placeholder="输入验证码" maxlength="4" />
+              </div>
+              <div class="captcha-box" id="captcha-display" onclick="refreshCaptcha()">
+                <span id="captcha-text"></span>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="refresh-icon">
+                  <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn stu-submit">
+            <span class="btn-text">出发！开始冒险</span>
+            <span class="btn-rocket">🚀</span>
+            <div class="btn-ripple stu-ripple"></div>
+          </button>
+          <p class="register-tip stu-register-tip">第一次来？<a href="#" class="register-link stu-register-link">注册成为码力新星</a></p>
+        </form>
+      </div>
+    </div>
+    <div class="auth-left stu-right-info">
+      <div class="stu-brand">
+        <div class="brand-logo-small">
+          <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+            <circle cx="20" cy="20" r="18" fill="url(#slogoGrad)" />
+            <path d="M13 15 L9 20 L13 25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 15 L31 20 L27 25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 27 L23 13" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="slogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/><stop offset="1" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name stu-brand-name">超级码力</span>
+      </div>
+      <h2 class="stu-welcome-title">学生专属乐园</h2>
+      <p class="stu-welcome-sub">探索AI编程的无限可能</p>
+      <div class="stu-modules-grid">
+        <div class="stu-module-card" style="--hue:#10B981" onclick="openStuModule('ai')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <rect x="2" y="6" width="28" height="20" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="1.5"/>
+              <path d="M10 16l4 4 8-8" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="10" r="4" fill="#10B981"/>
+              <text x="22" y="12" font-size="5" fill="white" font-weight="bold">AI</text>
+            </svg>
+          </div>
+          <span class="stu-mod-name">AI编程</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#F59E0B" onclick="openStuModule('3d')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <path d="M16 4L28 10v12L16 28 4 22V10L16 4z" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="4" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">3D打印</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#A78BFA" onclick="openStuModule('car')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <rect x="4" y="14" width="24" height="12" rx="3" fill="#A78BFA" fill-opacity="0.2" stroke="#A78BFA" stroke-width="1.5"/>
+              <circle cx="10" cy="20" r="3" fill="#A78BFA"/>
+              <circle cx="22" cy="20" r="3" fill="#A78BFA"/>
+              <path d="M13 20h6" stroke="#A78BFA" stroke-width="1.5"/>
+              <circle cx="16" cy="10" r="5" fill="#A78BFA" fill-opacity="0.3" stroke="#A78BFA" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">智能车编程</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#F472B6" onclick="openStuModule('ladder')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <path d="M16 4l3.6 7.3 8 1.2-5.8 5.6 1.4 7.9L16 22.4l-7.2 3.6 1.4-7.9L4.4 12.5l8-1.2L16 4z" fill="#F472B6" fill-opacity="0.2" stroke="#F472B6" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">天梯榜</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#38BDF8" onclick="openStuModule('spirit')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <circle cx="16" cy="14" r="8" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.5"/>
+              <path d="M12 20 Q10 26 8 28" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20 20 Q22 26 24 28" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="13" cy="12" r="2" fill="#38BDF8"/>
+              <circle cx="19" cy="12" r="2" fill="#38BDF8"/>
+              <path d="M13 17 Q16 20 19 17" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">我的精灵</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#FB923C" onclick="openStuModule('practice')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <rect x="2" y="8" width="28" height="18" rx="3" fill="#FB923C" fill-opacity="0.2" stroke="#FB923C" stroke-width="1.5"/>
+              <path d="M8 14h16M8 20h10" stroke="#FB923C" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="26" cy="6" r="4" fill="#FB923C"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">实践中心</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#34D399" onclick="openStuModule('team')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <path d="M6 28V16l10-12 10 12v12H6z" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.5"/>
+              <rect x="12" y="20" width="8" height="8" fill="#34D399" fill-opacity="0.4"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">战队排行</span>
+        </div>
+        <div class="stu-module-card" style="--hue:#E879F9" onclick="openStuModule('stats')">
+          <div class="stu-mod-icon">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <circle cx="16" cy="16" r="12" fill="#E879F9" fill-opacity="0.15" stroke="#E879F9" stroke-width="1.5"/>
+              <path d="M10 16h12M16 10v12" stroke="#E879F9" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="10" cy="10" r="2" fill="#E879F9"/>
+              <circle cx="22" cy="10" r="2" fill="#E879F9"/>
+              <circle cx="10" cy="22" r="2" fill="#E879F9"/>
+              <circle cx="22" cy="22" r="2" fill="#E879F9"/>
+            </svg>
+          </div>
+          <span class="stu-mod-name">全站统计</span>
+        </div>
+      </div>
+      <div class="stu-stats-row">
+        <div class="stu-stat">
+          <div class="stu-stat-num">12,847</div>
+          <div class="stu-stat-label">在线学生</div>
+        </div>
+        <div class="stu-stat-div"></div>
+        <div class="stu-stat">
+          <div class="stu-stat-num">3,296</div>
+          <div class="stu-stat-label">完成项目</div>
+        </div>
+        <div class="stu-stat-div"></div>
+        <div class="stu-stat">
+          <div class="stu-stat-num">580+</div>
+          <div class="stu-stat-label">志愿教师</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 提示 -->
+<div id="toast" class="toast">
+  <div class="toast-icon"></div>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ================================================================
+     志愿者模块弹窗 - 遮罩层
+================================================================ -->
+<div id="vol-modal-overlay" class="vol-modal-overlay" onclick="closeVolModal(event)">
+  <div class="vol-modal" id="vol-modal">
+    <!-- 关闭按钮 -->
+    <button class="vol-modal-close" onclick="closeVolModalDirect()">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+    </button>
+    <div id="vol-modal-content"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     学生模块弹窗 - 遮罩层
+================================================================ -->
+<div id="stu-modal-overlay" class="stu-modal-overlay" onclick="closeStuModal(event)">
+  <div class="stu-modal" id="stu-modal">
+    <button class="stu-modal-close" onclick="closeStuModalDirect()">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+    </button>
+    <!-- 二级子弹窗：课程中心/关卡/论坛 Tab -->
+    <div id="stu-modal-content"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
